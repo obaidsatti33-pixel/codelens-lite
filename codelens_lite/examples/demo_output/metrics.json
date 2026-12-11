@@ -1,0 +1,335 @@
+{
+  "summary": {
+    "modules": 5,
+    "loc": 165,
+    "classes": 2,
+    "methods": 23,
+    "functions": 5,
+    "average_complexity": 1.86,
+    "max_complexity": 13
+  },
+  "modules": [
+    {
+      "name": "shop",
+      "path": "shop/__init__.py",
+      "loc": 0,
+      "classes": 0,
+      "methods": 0,
+      "functions": 0,
+      "coupling": 0,
+      "internal_coupling": 0
+    },
+    {
+      "name": "shop.inventory",
+      "path": "shop/inventory.py",
+      "loc": 47,
+      "classes": 1,
+      "methods": 18,
+      "functions": 0,
+      "coupling": 0,
+      "internal_coupling": 0
+    },
+    {
+      "name": "shop.orders",
+      "path": "shop/orders.py",
+      "loc": 54,
+      "classes": 0,
+      "methods": 0,
+      "functions": 3,
+      "coupling": 0,
+      "internal_coupling": 0
+    },
+    {
+      "name": "shop.reports",
+      "path": "shop/reports.py",
+      "loc": 23,
+      "classes": 0,
+      "methods": 0,
+      "functions": 1,
+      "coupling": 11,
+      "internal_coupling": 1
+    },
+    {
+      "name": "tests.test_shop",
+      "path": "tests/test_shop.py",
+      "loc": 41,
+      "classes": 1,
+      "methods": 5,
+      "functions": 1,
+      "coupling": 5,
+      "internal_coupling": 2
+    }
+  ],
+  "methods": [
+    {
+      "qualname": "Inventory.__init__",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 5,
+      "length": 5,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.add_item",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 11,
+      "length": 4,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.remove_item",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 16,
+      "length": 5,
+      "complexity": 3
+    },
+    {
+      "qualname": "Inventory.get_qty",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 22,
+      "length": 2,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.get_price",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 25,
+      "length": 2,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.has_item",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 28,
+      "length": 2,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.is_low",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 31,
+      "length": 2,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.low_items",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 34,
+      "length": 2,
+      "complexity": 3
+    },
+    {
+      "qualname": "Inventory.total_value",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 37,
+      "length": 2,
+      "complexity": 2
+    },
+    {
+      "qualname": "Inventory.item_names",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 40,
+      "length": 2,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.count_items",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 43,
+      "length": 2,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.clear_log",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 46,
+      "length": 2,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.log_size",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 49,
+      "length": 2,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.last_log",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 52,
+      "length": 2,
+      "complexity": 2
+    },
+    {
+      "qualname": "Inventory.set_price",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 55,
+      "length": 2,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.apply_discount",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 58,
+      "length": 2,
+      "complexity": 1
+    },
+    {
+      "qualname": "Inventory.restock_low",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 61,
+      "length": 3,
+      "complexity": 2
+    },
+    {
+      "qualname": "Inventory.describe",
+      "module": "shop.inventory",
+      "path": "shop/inventory.py",
+      "lineno": 65,
+      "length": 2,
+      "complexity": 2
+    },
+    {
+      "qualname": "process_order",
+      "module": "shop.orders",
+      "path": "shop/orders.py",
+      "lineno": 4,
+      "length": 33,
+      "complexity": 13
+    },
+    {
+      "qualname": "print_invoice",
+      "module": "shop.orders",
+      "path": "shop/orders.py",
+      "lineno": 39,
+      "length": 10,
+      "complexity": 2
+    },
+    {
+      "qualname": "print_receipt",
+      "module": "shop.orders",
+      "path": "shop/orders.py",
+      "lineno": 51,
+      "length": 10,
+      "complexity": 2
+    },
+    {
+      "qualname": "stock_report",
+      "module": "shop.reports",
+      "path": "shop/reports.py",
+      "lineno": 17,
+      "length": 11,
+      "complexity": 3
+    },
+    {
+      "qualname": "ShopTests.test_inventory_basics",
+      "module": "tests.test_shop",
+      "path": "tests/test_shop.py",
+      "lineno": 22,
+      "length": 4,
+      "complexity": 1
+    },
+    {
+      "qualname": "ShopTests.test_gold_order",
+      "module": "tests.test_shop",
+      "path": "tests/test_shop.py",
+      "lineno": 27,
+      "length": 5,
+      "complexity": 1
+    },
+    {
+      "qualname": "ShopTests.test_problems_are_reported",
+      "module": "tests.test_shop",
+      "path": "tests/test_shop.py",
+      "lineno": 33,
+      "length": 6,
+      "complexity": 1
+    },
+    {
+      "qualname": "ShopTests.test_coupon_and_big_order_discount",
+      "module": "tests.test_shop",
+      "path": "tests/test_shop.py",
+      "lineno": 40,
+      "length": 5,
+      "complexity": 1
+    },
+    {
+      "qualname": "ShopTests.test_printing",
+      "module": "tests.test_shop",
+      "path": "tests/test_shop.py",
+      "lineno": 46,
+      "length": 5,
+      "complexity": 1
+    },
+    {
+      "qualname": "make_inventory",
+      "module": "tests.test_shop",
+      "path": "tests/test_shop.py",
+      "lineno": 13,
+      "length": 6,
+      "complexity": 1
+    }
+  ],
+  "smells": [
+    {
+      "kind": "God Class",
+      "path": "shop/inventory.py",
+      "line": 4,
+      "element": "Inventory",
+      "message": "18 methods (limit 15)",
+      "value": 1.2,
+      "threshold": 1
+    },
+    {
+      "kind": "Long Method",
+      "path": "shop/orders.py",
+      "line": 4,
+      "element": "process_order",
+      "message": "33 lines (limit 30), complexity 13 (limit 10)",
+      "value": 1.3,
+      "threshold": 1
+    },
+    {
+      "kind": "Duplicate Code",
+      "path": "shop/orders.py",
+      "line": 42,
+      "element": "5-line block",
+      "message": "5 identical lines also in shop/orders.py:54",
+      "value": 10,
+      "threshold": 10
+    },
+    {
+      "kind": "High Coupling",
+      "path": "shop/reports.py",
+      "line": 1,
+      "element": "shop.reports",
+      "message": "imports 11 modules (limit 8)",
+      "value": 11,
+      "threshold": 8
+    }
+  ],
+  "thresholds": {
+    "max_method_lines": 30,
+    "max_complexity": 10,
+    "max_class_methods": 15,
+    "max_class_loc": 400,
+    "max_imports": 8,
+    "duplicate_min_lines": 5
+  }
+}

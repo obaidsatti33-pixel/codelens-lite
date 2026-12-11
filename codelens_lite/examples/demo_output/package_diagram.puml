@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+
+package "(root)" {
+  component "shop" as shop
+}
+package "shop" {
+  component "inventory" as shop_inventory
+  component "orders" as shop_orders
+  component "reports" as shop_reports
+}
+package "tests" {
+  component "test_shop" as tests_test_shop
+}
+
+shop_reports --> shop_inventory
+tests_test_shop --> shop_inventory
+tests_test_shop --> shop_orders
+@enduml

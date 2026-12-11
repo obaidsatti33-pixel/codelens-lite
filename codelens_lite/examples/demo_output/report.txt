@@ -1,0 +1,36 @@
+CodeLens Lite: smelly_shop
+==========================
+
+METRICS
+  Modules              : 5
+  Lines of code        : 165
+  Classes              : 2
+  Methods              : 23
+  Module-level funcs   : 5
+  Avg / max complexity : 1.86 / 13
+
+COUPLING PER MODULE (distinct imported modules)
+   11  shop/reports.py
+    5  tests/test_shop.py
+    0  shop/__init__.py
+    0  shop/inventory.py
+    0  shop/orders.py
+
+SMELLS (4)
+  [God Class] shop/inventory.py:4 Inventory: 18 methods (limit 15)
+  [Long Method] shop/orders.py:4 process_order: 33 lines (limit 30), complexity 13 (limit 10)
+  [Duplicate Code] shop/orders.py:42 5-line block: 5 identical lines also in shop/orders.py:54
+  [High Coupling] shop/reports.py:1 shop.reports: imports 11 modules (limit 8)
+
+REFACTORING SUGGESTIONS (highest impact first)
+   1. Introduce Facade / Move Method -> shop.reports (shop/reports.py:1), impact 1.38
+   2. Extract Method -> process_order (shop/orders.py:4), impact 1.3
+      try: codelens refactor extract <repo> shop/orders.py process_order 8 31 <new_name>
+   3. Extract Class / Move Method -> Inventory (shop/inventory.py:4), impact 1.2
+   4. Extract Method -> 5-line block (shop/orders.py:42), impact 1.0
+
+DIAGRAM FILES
+  Class diagram (plantuml): examples/demo_output/class_diagram.puml
+  Package diagram (plantuml): examples/demo_output/package_diagram.puml
+  Class diagram (mermaid): examples/demo_output/class_diagram.mmd
+  Package diagram (mermaid): examples/demo_output/package_diagram.mmd

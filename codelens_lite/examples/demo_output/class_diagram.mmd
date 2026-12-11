@@ -1,0 +1,36 @@
+classDiagram
+  class ext_TestCase {
+    <<external>>
+  }
+  class Inventory {
+    +stock
+    +prices
+    +log
+    +low_limit
+    +__init__()
+    +add_item(name, qty, price)
+    +remove_item(name, qty)
+    +get_qty(name)
+    +get_price(name)
+    +has_item(name)
+    +is_low(name)
+    +low_items()
+    +total_value()
+    +item_names()
+    +count_items()
+    +clear_log()
+    +log_size()
+    +last_log()
+    +set_price(name, price)
+    +apply_discount(name, percent)
+    +restock_low(amount)
+    +describe()
+  }
+  class ShopTests {
+    +test_inventory_basics()
+    +test_gold_order()
+    +test_problems_are_reported()
+    +test_coupon_and_big_order_discount()
+    +test_printing()
+  }
+  ext_TestCase <|-- ShopTests

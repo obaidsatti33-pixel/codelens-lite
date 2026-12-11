@@ -1,0 +1,15 @@
+flowchart LR
+  subgraph pkg_root["root"]
+    shop["shop"]
+  end
+  subgraph pkg_shop["shop"]
+    shop_inventory["inventory"]
+    shop_orders["orders"]
+    shop_reports["reports"]
+  end
+  subgraph pkg_tests["tests"]
+    tests_test_shop["test_shop"]
+  end
+  shop_reports --> shop_inventory
+  tests_test_shop --> shop_inventory
+  tests_test_shop --> shop_orders

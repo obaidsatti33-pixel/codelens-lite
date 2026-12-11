@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codelens-lite"
+version = "1.0.0"
+description = "Analyze a GitHub repository: UML recovery, code smells, metrics and automated refactoring."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []            # standard library only; git must be installed
+
+[project.scripts]
+codelens = "codelens.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["codelens*"]
+
+[tool.black]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["codelens"]

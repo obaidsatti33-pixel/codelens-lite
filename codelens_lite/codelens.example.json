@@ -1,0 +1,10 @@
+{
+  "thresholds": {
+    "max_method_lines": 30,
+    "max_complexity": 10,
+    "max_class_methods": 15,
+    "max_class_loc": 400,
+    "max_imports": 8,
+    "duplicate_min_lines": 5
+  }
+}
