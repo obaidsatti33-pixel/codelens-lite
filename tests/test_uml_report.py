@@ -84,8 +84,12 @@ class UmlTests(TempRepoTestCase):
         names = sorted(p.name for p in out.iterdir())
         self.assertEqual(
             names,
-            ["class_diagram.mmd", "class_diagram.puml",
-             "package_diagram.mmd", "package_diagram.puml"],
+            [
+                "class_diagram.mmd",
+                "class_diagram.puml",
+                "package_diagram.mmd",
+                "package_diagram.puml",
+            ],
         )
         self.assertEqual(len(diagrams), 4)
 
@@ -115,9 +119,18 @@ class ReportTests(TempRepoTestCase):
 
     def test_text_report_sections(self):
         text = text_report(self.result, self.diagrams, title="My report")
-        for expected in ("My report", "METRICS", "SMELLS (2)", "Long Method",
-                         "High Coupling", "REFACTORING SUGGESTIONS", "SKIPPED FILES",
-                         "broken.py", "DIAGRAM FILES", "class_diagram.puml"):
+        for expected in (
+            "My report",
+            "METRICS",
+            "SMELLS (2)",
+            "Long Method",
+            "High Coupling",
+            "REFACTORING SUGGESTIONS",
+            "SKIPPED FILES",
+            "broken.py",
+            "DIAGRAM FILES",
+            "class_diagram.puml",
+        ):
             self.assertIn(expected, text)
 
     def test_html_report_escapes_and_embeds_mermaid(self):
@@ -136,8 +149,9 @@ class ReportTests(TempRepoTestCase):
 
     def test_write_reports(self):
         files = write_reports(self.result, self.root / "rep", self.diagrams)
-        self.assertEqual(sorted(f.name for f in files),
-                         ["metrics.json", "report.html", "report.txt"])
+        self.assertEqual(
+            sorted(f.name for f in files), ["metrics.json", "report.html", "report.txt"]
+        )
         data = json.loads((self.root / "rep" / "metrics.json").read_text())
         self.assertEqual(data["thresholds"]["max_imports"], 2)
         self.assertEqual(len(data["smells"]), 2)

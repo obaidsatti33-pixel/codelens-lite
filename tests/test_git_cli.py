@@ -22,7 +22,9 @@ HAS_GIT = shutil.which("git") is not None
 def git(cwd, *args):
     subprocess.run(
         ["git", "-c", "user.email=t@t.t", "-c", "user.name=t", *args],
-        cwd=cwd, check=True, capture_output=True,
+        cwd=cwd,
+        check=True,
+        capture_output=True,
     )
 
 
@@ -41,12 +43,19 @@ class UrlTests(unittest.TestCase):
             with self.subTest(url=url):
                 owner, repo = self.manager.parse_url(url)
                 self.assertTrue(owner and repo)
-        self.assertEqual(self.manager.parse_url("https://github.com/psf/requests.git"),
-                         ("psf", "requests"))
+        self.assertEqual(
+            self.manager.parse_url("https://github.com/psf/requests.git"), ("psf", "requests")
+        )
 
     def test_invalid_urls(self):
-        for url in ("", "not a url", "https://gitlab.com/a/b", "https://github.com/a",
-                    "http://github.com/a/b", "https://github.com/a/b/c/d"):
+        for url in (
+            "",
+            "not a url",
+            "https://gitlab.com/a/b",
+            "https://github.com/a",
+            "http://github.com/a/b",
+            "https://github.com/a/b/c/d",
+        ):
             with self.subTest(url=url):
                 with self.assertRaises(InvalidRepoURLError):
                     self.manager.parse_url(url)
@@ -139,12 +148,18 @@ class CliTests(TempRepoTestCase):
     def test_analyze_local_folder_creates_outputs(self):
         repo = self.make_repo()
         out = self.root / "out"
-        code, stdout, _ = self.run_cli("analyze", str(repo), "-o", str(out),
-                                        "--max-method-lines", "5")
+        code, stdout, _ = self.run_cli(
+            "analyze", str(repo), "-o", str(out), "--max-method-lines", "5"
+        )
         self.assertEqual(code, 0)
         self.assertIn("Long Method", stdout)
-        for name in ("report.html", "report.txt", "metrics.json",
-                     "class_diagram.puml", "package_diagram.mmd"):
+        for name in (
+            "report.html",
+            "report.txt",
+            "metrics.json",
+            "class_diagram.puml",
+            "package_diagram.mmd",
+        ):
             self.assertTrue((out / name).exists(), name)
 
     def test_analyze_single_format(self):
@@ -157,16 +172,26 @@ class CliTests(TempRepoTestCase):
     def test_config_file_and_cli_override(self):
         repo = self.make_repo()
         cfg = self.write("cfg.json", '{"max_method_lines": 5}')
-        _, stdout, _ = self.run_cli("analyze", str(repo), "-o", str(self.root / "o1"),
-                                     "--config", str(cfg))
+        _, stdout, _ = self.run_cli(
+            "analyze", str(repo), "-o", str(self.root / "o1"), "--config", str(cfg)
+        )
         self.assertIn("Long Method", stdout)
-        _, stdout, _ = self.run_cli("analyze", str(repo), "-o", str(self.root / "o2"),
-                                     "--config", str(cfg), "--max-method-lines", "100")
+        _, stdout, _ = self.run_cli(
+            "analyze",
+            str(repo),
+            "-o",
+            str(self.root / "o2"),
+            "--config",
+            str(cfg),
+            "--max-method-lines",
+            "100",
+        )
         self.assertIn("None found", stdout)
 
     def test_invalid_url_is_friendly(self):
-        code, _, err = self.run_cli("analyze", "https://example.com/nope",
-                                    "--workdir", str(self.root / "ws"))
+        code, _, err = self.run_cli(
+            "analyze", "https://example.com/nope", "--workdir", str(self.root / "ws")
+        )
         self.assertEqual(code, 1)
         self.assertIn("not a valid GitHub repository URL", err)
         self.assertNotIn("Traceback", err)
@@ -194,8 +219,9 @@ class CliTests(TempRepoTestCase):
 
     def test_refactor_extract_via_cli(self):
         repo = self.make_repo()
-        code, stdout, _ = self.run_cli("refactor", "extract", str(repo), "m.py",
-                                       "big", "2", "7", "first_half")
+        code, stdout, _ = self.run_cli(
+            "refactor", "extract", str(repo), "m.py", "big", "2", "7", "first_half"
+        )
         self.assertEqual(code, 0, stdout)
         self.assertIn("def first_half", (repo / "m.py").read_text())
 
@@ -222,8 +248,9 @@ class CliTests(TempRepoTestCase):
         code, stdout, _ = self.run_cli("branches", str(origin))
         self.assertEqual(code, 0)
         self.assertIn("main", stdout)
-        code, _, err = self.run_cli("pull", "https://github.com/nobody/never-cloned",
-                                    "--workdir", str(self.root / "ws"))
+        code, _, err = self.run_cli(
+            "pull", "https://github.com/nobody/never-cloned", "--workdir", str(self.root / "ws")
+        )
         self.assertEqual(code, 1)
         self.assertIn("not been cloned", err)
 

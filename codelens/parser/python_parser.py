@@ -136,9 +136,7 @@ class PythonParser(CodeParser):
                 yield self._build_class(node, qualname, module_name)
                 yield from self._collect_classes(node.body, module_name, qualname + ".")
 
-    def _build_class(
-        self, node: ast.ClassDef, qualname: str, module_name: str
-    ) -> ClassModel:
+    def _build_class(self, node: ast.ClassDef, qualname: str, module_name: str) -> ClassModel:
         methods = [
             self._build_method(item, f"{qualname}.{item.name}", module_name, True)
             for item in node.body
@@ -222,9 +220,7 @@ class PythonParser(CodeParser):
             references |= self._type_names(item.annotation)
             references |= self._called_name(item.value)
 
-    def _scan_method(
-        self, func: FunctionNode, attributes: List[str], references: Set[str]
-    ) -> None:
+    def _scan_method(self, func: FunctionNode, attributes: List[str], references: Set[str]) -> None:
         all_args = func.args.posonlyargs + func.args.args
         self_name = all_args[0].arg if all_args else "self"
         if func.name == "__init__":

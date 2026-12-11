@@ -86,8 +86,7 @@ def text_report(
 def _table(headers: Sequence[str], rows: Sequence[Sequence[object]]) -> str:
     head = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
     body = "".join(
-        "<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>"
-        for row in rows
+        "<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>" for row in rows
     )
     return f"<table><tr>{head}</tr>{body}</table>"
 
@@ -120,10 +119,7 @@ def html_report(
         parts.append(
             _table(
                 ["Smell", "Location", "Element", "Details"],
-                [
-                    (s.kind, _location(s.path, s.line), s.element, s.message)
-                    for s in result.smells
-                ],
+                [(s.kind, _location(s.path, s.line), s.element, s.message) for s in result.smells],
             )
         )
     else:
@@ -149,8 +145,7 @@ def html_report(
         _table(
             ["Module", "LOC", "Classes", "Methods", "Functions", "Imports", "Internal"],
             [
-                (x.path, x.loc, x.classes, x.methods, x.functions, x.coupling,
-                 x.internal_coupling)
+                (x.path, x.loc, x.classes, x.methods, x.functions, x.coupling, x.internal_coupling)
                 for x in m.modules
             ],
         )

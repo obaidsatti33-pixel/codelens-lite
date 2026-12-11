@@ -57,8 +57,7 @@ class ClassCollector(ModelVisitor):
         info = ClassInfo(model=cls, ident=ident)
         info.members = [f"{visibility(a)}{a}" for a in cls.attributes]
         info.operations = [
-            visibility(m.name) + display_member(m.name, m.params, True)
-            for m in cls.methods
+            visibility(m.name) + display_member(m.name, m.params, True) for m in cls.methods
         ]
         self.classes.append(info)
 

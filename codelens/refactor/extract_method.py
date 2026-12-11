@@ -118,9 +118,7 @@ class ExtractMethodRefactoring(Refactoring):
         self.start = start
         self.end = end
         self.new_name = new_name
-        self.description = (
-            f"Extract Method: {file}:{start}-{end} of {function} -> {new_name}"
-        )
+        self.description = f"Extract Method: {file}:{start}-{end} of {function} -> {new_name}"
 
     # ---------------------------------------------------------------- locate
     def _locate(self, tree: ast.Module) -> Tuple[Optional[ast.ClassDef], FunctionNode]:
@@ -138,15 +136,11 @@ class ExtractMethodRefactoring(Refactoring):
             matches = [f for f in funcs(tree.body) if f.name == parts[0]]
             if matches:
                 return None, matches[0]
-            found = [
-                (c, f) for c in classes.values() for f in funcs(c.body) if f.name == parts[0]
-            ]
+            found = [(c, f) for c in classes.values() for f in funcs(c.body) if f.name == parts[0]]
             if len(found) == 1:
                 return found[0]
             if len(found) > 1:
-                raise RefactoringError(
-                    f"'{self.function}' is ambiguous; use Class.method"
-                )
+                raise RefactoringError(f"'{self.function}' is ambiguous; use Class.method")
         raise RefactoringError(f"Function '{self.function}' not found in {self.file}")
 
     def _check_name_free(self, tree: ast.Module, owner: Optional[ast.ClassDef]) -> None:
@@ -172,9 +166,7 @@ class ExtractMethodRefactoring(Refactoring):
         )
 
     # --------------------------------------------------------------- analyse
-    def _analyse(
-        self, func: FunctionNode, is_method: bool
-    ) -> Tuple[List[str], List[str]]:
+    def _analyse(self, func: FunctionNode, is_method: bool) -> Tuple[List[str], List[str]]:
         events = _events(func)
         args = func.args
         params = {a.arg for a in args.posonlyargs + args.args + args.kwonlyargs}

@@ -30,9 +30,7 @@ class AnalysisResult:
         return dict(Counter(s.kind for s in self.smells))
 
 
-def analyze_project(
-    project: ProjectModel, config: Optional[Config] = None
-) -> AnalysisResult:
+def analyze_project(project: ProjectModel, config: Optional[Config] = None) -> AnalysisResult:
     """Compute metrics, detect smells and rank refactoring suggestions."""
     config = config or Config()
     metrics = compute_metrics(project)

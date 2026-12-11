@@ -6,8 +6,7 @@ from codelens.parser.parser_factory import UnsupportedLanguageError
 from codelens.parser.python_parser import PythonParser
 from tests.helpers import TempRepoTestCase
 
-SAMPLE = textwrap.dedent(
-    '''
+SAMPLE = textwrap.dedent("""
     import os
     from collections import OrderedDict
     from . import sibling
@@ -30,8 +29,7 @@ SAMPLE = textwrap.dedent(
 
     def top_level(x):
         return x
-    '''
-)
+    """)
 
 
 class ParserTests(TempRepoTestCase):

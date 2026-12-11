@@ -27,9 +27,7 @@ class Config:
         for field in fields(self):
             value = getattr(self, field.name)
             if isinstance(value, bool) or not isinstance(value, int) or value < 1:
-                raise ConfigError(
-                    f"'{field.name}' must be a positive integer, got {value!r}"
-                )
+                raise ConfigError(f"'{field.name}' must be a positive integer, got {value!r}")
 
     @classmethod
     def from_file(cls, path: Union[str, Path]) -> "Config":

@@ -36,9 +36,7 @@ class DiagramGenerator:
             raise ValueError(f"Unknown diagram format: {', '.join(unknown)}")
         self.formats = list(formats)
 
-    def generate(
-        self, project: ProjectModel, out_dir: Union[str, Path]
-    ) -> List[GeneratedDiagram]:
+    def generate(self, project: ProjectModel, out_dir: Union[str, Path]) -> List[GeneratedDiagram]:
         """Write all diagrams into ``out_dir`` and describe them."""
         target = Path(out_dir)
         target.mkdir(parents=True, exist_ok=True)
