@@ -9,8 +9,7 @@ from codelens.refactor import (
 )
 from tests.helpers import TempRepoTestCase
 
-SHOP = textwrap.dedent(
-    '''
+SHOP = textwrap.dedent("""
     class Cart:
         def __init__(self, items, tax):
             self.items = items
@@ -32,8 +31,7 @@ SHOP = textwrap.dedent(
         y = x + 1
         z = y * 2
         return z
-    '''
-).lstrip("\n")
+    """).lstrip("\n")
 
 
 def run(source):
@@ -171,7 +169,9 @@ class ExtractMethodTests(TempRepoTestCase):
             cmd.execute()
 
     def test_ambiguous_method_name(self):
-        source = "class A:\n    def f(self):\n        pass\n\nclass B:\n    def f(self):\n        pass\n"
+        source = (
+            "class A:\n    def f(self):\n        pass\n\nclass B:\n    def f(self):\n        pass\n"
+        )
         _, cmd = self.extract("f", 3, 3, "part", source)
         with self.assertRaises(RefactoringError):
             cmd.execute()

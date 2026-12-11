@@ -61,9 +61,7 @@ class LongMethodRule(SmellRule):
                     continue
                 reasons = []
                 if too_long:
-                    reasons.append(
-                        f"{method.length} lines (limit {config.max_method_lines})"
-                    )
+                    reasons.append(f"{method.length} lines (limit {config.max_method_lines})")
                 if too_complex:
                     reasons.append(
                         f"complexity {method.complexity} (limit {config.max_complexity})"
@@ -101,9 +99,7 @@ class GodClassRule(SmellRule):
                     continue
                 reasons = []
                 if many:
-                    reasons.append(
-                        f"{len(cls.methods)} methods (limit {config.max_class_methods})"
-                    )
+                    reasons.append(f"{len(cls.methods)} methods (limit {config.max_class_methods})")
                 if big:
                     reasons.append(f"{cls.loc} lines (limit {config.max_class_loc})")
                 ratio = max(
@@ -141,8 +137,7 @@ class HighCouplingRule(SmellRule):
                         line=1,
                         element=module.name,
                         message=(
-                            f"imports {len(imported)} modules "
-                            f"(limit {config.max_imports})"
+                            f"imports {len(imported)} modules " f"(limit {config.max_imports})"
                         ),
                         value=len(imported),
                         threshold=config.max_imports,
@@ -197,9 +192,7 @@ class DuplicateCodeRule(SmellRule):
                 covered.update((path, start + k) for k in range(length))
             first_path, first_start = locations[0]
             first_line = normalized[first_path][first_start][0]
-            others = ", ".join(
-                f"{p}:{normalized[p][s][0]}" for p, s in locations[1:]
-            )
+            others = ", ".join(f"{p}:{normalized[p][s][0]}" for p, s in locations[1:])
             smells.append(
                 Smell(
                     kind=self.name,
@@ -214,9 +207,7 @@ class DuplicateCodeRule(SmellRule):
         return smells
 
     @staticmethod
-    def _drop_overlaps(
-        locations: List[Tuple[str, int]], size: int
-    ) -> List[Tuple[str, int]]:
+    def _drop_overlaps(locations: List[Tuple[str, int]], size: int) -> List[Tuple[str, int]]:
         kept: List[Tuple[str, int]] = []
         for path, start in sorted(locations):
             if kept and kept[-1][0] == path and start < kept[-1][1] + size:

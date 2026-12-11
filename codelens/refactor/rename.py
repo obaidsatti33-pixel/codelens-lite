@@ -79,8 +79,7 @@ class RenameRefactoring(Refactoring):
         if used_new:
             names = ", ".join(sorted(p.name for p in used_new))
             raise RefactoringError(
-                f"'{self.new_name}' already exists in {names}; "
-                "renaming would cause a name clash"
+                f"'{self.new_name}' already exists in {names}; " "renaming would cause a name clash"
             )
         return changes
 

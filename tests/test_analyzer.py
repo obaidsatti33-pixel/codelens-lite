@@ -84,7 +84,9 @@ class RuleTests(TempRepoTestCase):
         self.assertIn("lines", smells[0].message)
 
     def test_long_method_by_complexity(self):
-        self.write("m.py", "def f(a):\n" + "".join(f"    if a == {i}:\n        a += 1\n" for i in range(5)))
+        self.write(
+            "m.py", "def f(a):\n" + "".join(f"    if a == {i}:\n        a += 1\n" for i in range(5))
+        )
         smells = self.detect(max_complexity=3)
         self.assertEqual(self.kinds(smells), [LONG_METHOD])
         self.assertIn("complexity", smells[0].message)
@@ -116,15 +118,13 @@ class RuleTests(TempRepoTestCase):
         self.assertEqual(self.detect(max_imports=1), [])
 
     def test_duplicate_code_across_files(self):
-        block = textwrap.dedent(
-            """
+        block = textwrap.dedent("""
             def calculate(values):
                 total = 0
                 for value in values:
                     total += value * 2
                 return total
-            """
-        )
+            """)
         self.write("a.py", block)
         self.write("b.py", "x = 1\n" + block)
         smells = self.detect()
@@ -178,9 +178,11 @@ class SuggestionTests(TempRepoTestCase):
         self.assertEqual(result.smell_counts[LONG_METHOD], 1)
 
     def test_extract_candidate_and_command(self):
-        code = "def f(items):\n    total = 0\n" + "".join(
-            f"    t{i} = {i}\n" for i in range(5)
-        ) + "    for i in items:\n        total += i\n        total += 1\n    return total\n"
+        code = (
+            "def f(items):\n    total = 0\n"
+            + "".join(f"    t{i} = {i}\n" for i in range(5))
+            + "    for i in items:\n        total += i\n        total += 1\n    return total\n"
+        )
         self.write("m.py", code)
         project = ParserFactory.create().parse_project(self.root)
         method = project.all_methods()[0]
@@ -199,8 +201,14 @@ class ConfigTests(TempRepoTestCase):
     def test_defaults_match_brief(self):
         config = Config()
         self.assertEqual(
-            (config.max_method_lines, config.max_complexity, config.max_class_methods,
-             config.max_class_loc, config.max_imports, config.duplicate_min_lines),
+            (
+                config.max_method_lines,
+                config.max_complexity,
+                config.max_class_methods,
+                config.max_class_loc,
+                config.max_imports,
+                config.duplicate_min_lines,
+            ),
             (30, 10, 15, 400, 8, 5),
         )
 

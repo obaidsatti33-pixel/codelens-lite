@@ -87,14 +87,9 @@ class Refactorer:
         self.history_dir.mkdir(parents=True, exist_ok=True)
         entry = {
             "description": command.description,
-            "files": {
-                str(p.relative_to(self.root)): text
-                for p, text in command.originals.items()
-            },
+            "files": {str(p.relative_to(self.root)): text for p, text in command.originals.items()},
         }
-        (self.history_dir / f"{entry_id:04d}.json").write_text(
-            json.dumps(entry), encoding="utf-8"
-        )
+        (self.history_dir / f"{entry_id:04d}.json").write_text(json.dumps(entry), encoding="utf-8")
         self._stack[entry_id] = command
         return MetricsComparison(command.description, before, self._analyse())
 

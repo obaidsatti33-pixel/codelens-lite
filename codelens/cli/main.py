@@ -59,14 +59,18 @@ def build_parser() -> argparse.ArgumentParser:
     analyze.add_argument("-o", "--output", help="output folder (default codelens_output/<repo>)")
     analyze.add_argument("--workdir", default="codelens_workspace", help="clone folder")
     analyze.add_argument(
-        "--format", choices=["plantuml", "mermaid", "both"], default="both",
+        "--format",
+        choices=["plantuml", "mermaid", "both"],
+        default="both",
         help="diagram syntax",
     )
     analyze.add_argument("--language", default="python")
 
-    for name, text in (("clone", "clone (or update) a repository"),
-                       ("pull", "pull updates"),
-                       ("branches", "list branches")):
+    for name, text in (
+        ("clone", "clone (or update) a repository"),
+        ("pull", "pull updates"),
+        ("branches", "list branches"),
+    ):
         cmd = sub.add_parser(name, help=text)
         cmd.add_argument("target", help="GitHub URL or path to a cloned repo")
         cmd.add_argument("--workdir", default="codelens_workspace")
