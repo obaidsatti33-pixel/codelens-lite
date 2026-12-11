@@ -9,3 +9,9 @@ htmlcov/
 .env
 build/
 dist/
+*.pyc
+.codelens/
+codelens_output/
+codelens_workspace/
+
+codelens_output/
