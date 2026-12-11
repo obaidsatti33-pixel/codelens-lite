@@ -121,6 +121,56 @@ class ExtractMethodTests(TempRepoTestCase):
         self.assertIn("z = double_it(x)", source)
         self.assertEqual(run(source)["helper"](3), 8)
 
+    def test_extract_generator_scope(self):
+        source = (
+            "def f(xs, limit):\n"
+            "    check = any(b > limit for a, b in xs)\n"
+            "    pairs = [(a, b) for a, b in xs]\n"
+            "    return check, pairs\n"
+        )
+        path, cmd = self.extract("f", 2, 2, "check_part", source)
+        cmd.execute()
+        args = ([(1, 5), (2, 9)], 6)
+        self.assertEqual(
+            run(source)["f"](*args),
+            run(path.read_text())["f"](*args),
+        )
+
+    def test_extract_list_comprehension_scope(self):
+        self._check_comprehension("[x * factor for x in xs]")
+
+    def test_extract_set_comprehension_scope(self):
+        self._check_comprehension("{x * factor for x in xs}")
+
+    def test_extract_dict_comprehension_scope(self):
+        self._check_comprehension("{x: x * factor for x in xs}")
+
+    def _check_comprehension(self, expression):
+        source = (
+            "def f(xs, factor):\n"
+            f"    result = {expression}\n"
+            "    x = 10\n"
+            "    return result, x\n"
+        )
+        path, cmd = self.extract("f", 2, 2, "part", source)
+        cmd.execute()
+        self.assertEqual(
+            run(source)["f"]([1, 2, 3], 2),
+            run(path.read_text())["f"]([1, 2, 3], 2),
+        )
+
+    def test_extract_lambda_scope(self):
+        source = (
+            "def f(x, factor):\n"
+            "    result = (lambda x: x * factor)(3)\n"
+            "    return result, x\n"
+        )
+        path, cmd = self.extract("f", 2, 2, "part", source)
+        cmd.execute()
+        updated = path.read_text()
+        self.assertIn("def part(factor):", updated)
+        self.assertEqual(run(source)["f"](9, 2), run(updated)["f"](9, 2))
+
     def test_undo_restores_original(self):
         path, cmd = self.extract("Cart.report", 9, 14)
         cmd.execute()
