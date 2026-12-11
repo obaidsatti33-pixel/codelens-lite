@@ -80,16 +80,48 @@ class _SafetyChecker(ast.NodeVisitor):
 
 
 def _events(func: FunctionNode) -> List[Event]:
-    """Name reads and writes inside ``func`` with their positions."""
+    """Collect name events without leaking comprehension or lambda locals."""
     events: List[Event] = []
-    for node in ast.walk(func):
-        if node is func:
-            continue
+
+    def walk(node, local_names):
         if isinstance(node, ast.Name):
-            kind = "store" if isinstance(node.ctx, ast.Store) else "load"
-            events.append((node.lineno, node.col_offset, kind, node.id))
-        elif isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name):
-            events.append((node.lineno, node.col_offset, "load", node.target.id))
+            if node.id not in local_names:
+                kind = "store" if isinstance(node.ctx, ast.Store) else "load"
+                events.append((node.lineno, node.col_offset, kind, node.id))
+            return
+
+        if isinstance(node, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+            scope = set(local_names)
+            for generator in node.generators:
+                walk(generator.iter, scope)
+                scope.update(
+                    item.id
+                    for item in ast.walk(generator.target)
+                    if isinstance(item, ast.Name) and isinstance(item.ctx, ast.Store)
+                )
+                for condition in generator.ifs:
+                    walk(condition, scope)
+            if isinstance(node, ast.DictComp):
+                walk(node.key, scope)
+                walk(node.value, scope)
+            else:
+                walk(node.elt, scope)
+            return
+
+        if isinstance(node, ast.Lambda):
+            args = node.args
+            for default in args.defaults + args.kw_defaults:
+                if default is not None:
+                    walk(default, local_names)
+            scope = set(local_names)
+            scope.update(arg.arg for arg in args.posonlyargs + args.args + args.kwonlyargs)
+            scope.update(arg.arg for arg in (args.vararg, args.kwarg) if arg)
+            walk(node.body, scope)
+            return
+
+        if isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name):
+            if node.target.id not in local_names:
+                events.append((node.lineno, node.col_offset, "load", node.target.id))
         elif isinstance(node, ast.alias):
             bound = node.asname or node.name.split(".")[0]
             events.append((getattr(node, "lineno", 0), 0, "store", bound))
@@ -97,6 +129,12 @@ def _events(func: FunctionNode) -> List[Event]:
             events.append((node.lineno, node.col_offset, "store", node.name))
         elif isinstance(node, ast.ExceptHandler) and node.name:
             events.append((node.lineno, node.col_offset, "store", node.name))
+
+        for child in ast.iter_child_nodes(node):
+            walk(child, local_names)
+
+    for statement in func.body:
+        walk(statement, set())
     return sorted(events)
 
 
