@@ -17,8 +17,9 @@ Pure standard library: no pip dependencies. Only `git` must be installed.
 ## Install
 
 ```bash
-git clone <this repo> && cd codelens-lite
-pip install -e .          # gives you the `codelens` command
+git clone https://github.com/obaidsatti33-pixel/codelens-lite.git
+cd codelens-lite
+python -m pip install -e .
 # or without installing:  python -m codelens ...
 ```
 
@@ -124,3 +125,63 @@ CI (`.github/workflows/ci.yml`) runs black, pylint and pytest with a 70% coverag
 Protect `main` (Settings, Branches): require a pull request, one approving review and
 passing CI. Work on `feature/<name>` branches, link every PR to an issue, and tag the
 final release `v1.0`.
+
+
+## Verified quality results
+
+| Quality indicator | Result |
+|---|---|
+| Unit tests | 95 passed |
+| Subtests | 22 passed |
+| Statement coverage | 96.22% |
+| Pylint | 10.00/10 |
+| CI Python versions | 3.10, 3.11, 3.12 |
+| Black formatting | Passed |
+
+## Real-world refactoring case study
+
+Repository: https://github.com/thomasahle/sunfish
+
+Baseline commit: `24faa2dfa405e94fbdeab196e1e967e9a1be1404`
+
+Five manual and two automated refactoring operations were performed.
+
+| Metric | Before | After |
+|---|---:|---:|
+| Lines of code | 1563 | 1576 |
+| Average complexity | 7.38 | 7.11 |
+| Maximum complexity | 37 | 37 |
+| Code smells | 29 | 28 |
+
+Final regression testing: 8 of 10 tests passed.
+Two pre-existing errors require the PyPy executable.
+
+The case study also revealed an Extract Method scope-handling
+defect, corrected through five dedicated regression tests
+and verified in pull request #2.
+
+## Academic project
+
+Course: Software Construction and Design (SCD)
+
+Instructor: Ms. Saiqa Anjum
+
+Submission: December 2026
+
+## Application screenshots
+
+### Analysis dashboard
+![Analysis dashboard](docs/screenshots/report-01.jpeg)
+
+### Refactoring recommendations
+![Refactoring recommendations](docs/screenshots/report-02.jpeg)
+
+### UML package diagram
+![UML package diagram](docs/screenshots/report-06.jpeg)
+
+### Automated testing
+![Test results](docs/screenshots/test.jpeg)
+
+### GitHub continuous integration
+![GitHub CI](docs/screenshots/ci.jpeg)
+
